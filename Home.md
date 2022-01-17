@@ -1,0 +1,10 @@
+Welcome to the BestTraderrs-StrategyMaker wiki!
+# What is this?
+In this documentation i'll be showing how to use BestTraderrs-StrategyMaker Scripting langauge, the language is very easy and you can write your own alerts or trading strategies that your bot will execute, this means you can do any kind of alerts or traders without needed to be on the chart all the time
+# How can i use this?
+In order to use this, you may first get monthly subscription of our telegram trader bot which uses Trading Signals from our TradingBotSignal which is another bot capable of scanning the market 24/7 with 3 active strategies (You can find more about the trading channel at @BestTraderrs on telegram), the channel is completly free and is a proof of our work, you can easily ignore bot subscriptions if you know how to manage your position and can act fast when a new signal is released.
+- For it's usage you may open up your bot, then add new strategy using command `strategy new` and then paste the code which will then be translated to computer language then the bot will inform you if your code is correct or have issues (more like a compiler)
+- Then you can access your strategies using `strategy list`
+- There are 2 types of strategies, EXECUTE and LOOP, EXECUTE strategies will only run at new candle opens which greatly reduces our server load and false signals, in LOOP mode your strategy will run each minute, resulting high CPU usage on our end ( the more complex the strategy, the more usage it will have) so because of this there is only 1 active LOOP strategy is allowed. the number of EXECUTE strategis could get a limit of 3 too but still not confirmed at the time this is being typed.
+# How do i get access to this?
+As said before, you may contact us at @AmirRX_Trader or visit our channel at @BestTraderrs for more info
