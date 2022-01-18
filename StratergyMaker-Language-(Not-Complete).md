@@ -4,7 +4,15 @@ In order to use strategy maker you need to open a text editor on your computer, 
 All functions in this language used # at their start and accept different types of arguments
 
 THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PLEASE BE SURE TO CHECK THIS PAGE WHEN EVER AN UPDATE IS PUBLISHED
-
+# Strategy Defention
+- Before you start your script, in the first line you have to declare your strategy name and how it's going to work (Example as belew:)
+- #STRATEGY MyStrategy 4H YES LOOP/EXECUTE ALL
+- #STRATEGY is always there, it's an operator for strategy defenition.
+- MyStrategy is the strategy Name which can be anything and used to activate, deactivate strategy on bot
+- 4H is the time frame which can be these values: **1H** **4H** **1D**
+- 3rd parameter which is YES is to tell the bot if you need the last open candle to be included in your strategy if you don't want the last open candle just pass it as NO
+- 4th parameter is execution type, if you set it to LOOP then the script will run at 1 minute interval (Only 1 LOOP strategy is allowed to be active at any time), if you set it to EXECUTE, the script will only run when a candle is closed which by the lowest time frame currently it's set to be once per hour
+- 5th parameter is the asset to run the script on, it's either ALL or an asset name (ex: BTC-USDT-SWAP), in LOOP mode you can't use ALL but in EXECUTE mode you can use both ALL and asset name
 # Operators
 ## #GET
 - Used to execute functions and store their values into variables
