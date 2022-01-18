@@ -42,3 +42,78 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - Get simple moving average of period and returns the latest value
 #### EMA(period) 
 - Get exponetial moving average of period and returns the latest value
+## #DEFINE
+- Used to define a local variable and assign a spesific value to it
+- It's structure is as below:
+- #DEFINE variableName value DataType
+- variableName --> can be anything (Ex: MyVariable, MamadRsixMacd, etc)
+- value --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- DataType --> should be decleard to tell the translator where to look, values are: **NUMBER**, **FLOAT**, **VARIABLE**, **GLOBAL** or nothing at all which indicates a **string**
+- **NUMBER** means an integer like 1 2 3
+- **FLOAT** means a number with floating points like 2.34 1.52
+- **VARIABLE** means that the value is not a fixed variable and is going to be fetched using a already stored variable like lastCandleOpen.open
+- **GLOBAL** is used when you want to access a global stored variable which then you need to convert it into local variable using #DEFINE with **GLOBAL** datatype
+
+## #GLOBAL
+- Since all strategy calculations and variables are on the go, data is not stored anywhere and is not accessible
+- Therefore if you want your strategy to remember something you'll have to store the data you need as a global variable
+- Which then should be converted into a local variable if needed
+- Global variables are cleared on BOT restart or upgrade.
+- #GLOBAL variableName value dataType
+- **variableName** --> can be anything (Ex: MyVariable, MamadRsixMacd, etc)
+- **value** --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- **DataType** --> should be declared to tell the translator where to look, values are: **NUMBER**, **FLOAT**, **VARIABLE** or nothing at all which indicates a string
+- **NUMBER** means an integer like 1 2 3
+- **FLOAT** means a number with floating points like 2.34 1.52
+- **VARIABLE** means that the value is not a fixed variable and is going to be fetched using a already stored variable like lastCandleOpen.open
+- Using #GLOBAL on a existing GLOBAL function will replace it's value
+## #IF
+- If is used to compare two variables to proceed with the strategy which then let you to execute orders or alerts
+- Or perform small mathematical actions
+- #IF 1stVariable Condition 2ndVaribale THEN {ACTIONS}
+- 1stVariable --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+-- Condition --> Can be BELOW, ABOVE, EQUAL
+- 2ndVaribale --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- THEN --> MUST ALWAYS BE THEN (Constant part of the code)
+### #IF Actions
+#### **REMOVEFROM** **Variable**:
+- **REMOVEFROM** --> Remove 1 from a Variable, the variable should be either a float or number (can also be a #GET value but must be some numbers)
+- **Variable** --> Can only be local variable
+#### **ADDTO** **Variable**:
+- **ADDTO** --> Adds 1 to a Variable, the variable should be either a float or number (can also be a #GET value but must be some numbers)
+- **Variable** --> Can only be local variable
+#### **SET** **1stVariable** **TO** **2ndVariable**
+- **SET** --> Change the value of a local variable directly to a different variable
+- **1stVariable** --> Name of the local variable
+- **TO** --> MUST ALWAYS BE TO (Constant part of the code)
+- **2ndVariable** --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+#### **ALERT** **alertName**
+- ALERT --> Send an alert to the bot (This will send a text to your bot chat)
+- alertName --> the created alertName.
+#### **ORDER** **orderName**
+- ORDER --> Send an order to the bot
+- orderName --> the created orderName.
+#### Examples:
+```
+    #IF myMacd.MACD ABOVE 25 THEN SET conditions TO myMacd.MACD
+    #IF myMacd.MACD BELOW 20 THEN REMOVEFROM conditions
+    #IF rsiVariable ABOVE 15 THEN ADDTO conditions
+    #IF rsiVariable BELOW 100 THEN ALERT myAlert
+    #IF lastCandleOpen.open BELOW 42000 THEN ALERT secondAlert
+    #IF lastCandleOpen.open BELOW 42000 THEN ORDER MyShortOrder
+```
+
+## #CALC
+- It's used to perform mathematical actions in order to calculate something if needed.
+- #CALC 1stVariable {ACTIONS} 2ndVariable TO resultVariable
+- 1stVariable --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- 2ndVariable --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- TO --> MUST ALWAYS BE TO (Constant part of the code)
+- resultVariable --> Can only be a local variable (can be defined or undefined)
+#### Actions
+- MULTIPLE
+- SUM
+- SUBTRACT
+- DEVIDE
+- PERCENTOF --> percent of another value
+- Ex: #CALC 25 PERCENTOF myMacd.MACD TO macdQuarterValue
