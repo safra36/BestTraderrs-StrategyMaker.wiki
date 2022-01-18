@@ -117,3 +117,25 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - DEVIDE
 - PERCENTOF --> percent of another value
 - Ex: #CALC 25 PERCENTOF myMacd.MACD TO macdQuarterValue
+
+## #ALERT
+- Create an alert and pass it to #IF to get executed.
+- #ALERT alertName alertText
+- alertName --> Can be any name, just the identifier of alert to be called afterwards.
+- alertText --> Can be any text
+- Ex: #ALERT myAlert RSI Level has reached above 45
+
+## #ORDER
+- Create an order and pass it to #IF to get executed.
+- #ORDER orderName orderType ENTRY entryValue TP Target1 Target2 Target3 Target4 SL StopLoss
+- orderName --> Can be any name, just the identifer of order be called afterwards.
+- orderType --> Can be either SHORT or LONG
+- ENTRY --> MUST ALWAYS BE ENTRY (Constant part of the code)
+- entryValue --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- TP --> MUST ALWAYS BE TP (Constant part of the code)
+- Target1 --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- Target2 --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- Target3 --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- Target4 --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
+- SL --> MUST ALWAYS BE SL (Constant part of the code)
+- StopLoss --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
