@@ -101,6 +101,8 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 #### **ORDER** **orderName**
 - ORDER --> Send an order to the bot
 - orderName --> the created orderName.
+#### **BREAK**
+- Break code execution (discontinue)
 #### Examples:
 ```
     #IF myMacd.MACD ABOVE 25 THEN SET conditions TO myMacd.MACD
