@@ -152,3 +152,4 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - Set strategy execution level configs, this does not refer to bot config it self but rather pre-defined configurations you can set for the bot
 ### List of configs available (Spelling is important)
 - `endOnExecution` : Values can be `1` or `0`, if `1` the strategy will stop being executed after an alert or order.
+Ex: `#CONFIG endOnExecution 1
