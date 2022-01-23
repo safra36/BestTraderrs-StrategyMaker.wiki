@@ -80,7 +80,7 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - Or perform small mathematical actions
 - #IF 1stVariable Condition 2ndVaribale THEN {ACTIONS}
 - 1stVariable --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
--- Condition --> Can be BELOW, ABOVE, EQUAL
+-- Condition --> Can be BELOW, ABOVE, EQUAL, IS_UNDEFINED
 - 2ndVaribale --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
 - THEN --> MUST ALWAYS BE THEN (Constant part of the code)
 ### #IF Actions
@@ -109,6 +109,7 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
     #IF rsiVariable BELOW 100 THEN ALERT myAlert
     #IF lastCandleOpen.open BELOW 42000 THEN ALERT secondAlert
     #IF lastCandleOpen.open BELOW 42000 THEN ORDER MyShortOrder
+    #IF lastMACDValue IS_UNDEFINED THEN SET isFirstTime TO YES
 ```
 
 ## #CALC
