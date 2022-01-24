@@ -105,6 +105,8 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - Break code execution (discontinue)
 #### **SKIPTO**
 - Skip the code to a part where you defined, like SKIPTO ShortCalc then you add a line with only ShortCalc text and the code will not execute till that text
+#### **SET_GLOBAL**
+- Set a global variable when a condition is met
 #### Examples:
 ```
     #IF myMacd.MACD ABOVE 25 THEN SET conditions TO myMacd.MACD
@@ -116,6 +118,7 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
     #IF lastMACDValue IS_UNDEFINED THEN SET isFirstTime TO YES
     #IF lastMACDValue IS_UNDEFINED THEN BREAK
     #IF Bruh IS_UNDEFINED THEN SKIPTO Boom
+    #IF lastMACDValue IS_UNDEFINED THEN SET_GLOBAL lastMACDValue TO 1.3
 ```
 
 ## #CALC
