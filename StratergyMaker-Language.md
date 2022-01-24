@@ -105,8 +105,11 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - Break code execution (discontinue)
 #### **SKIPTO**
 - Skip the code to a part where you defined, like SKIPTO ShortCalc then you add a line with only ShortCalc text and the code will not execute till that text
-#### **SET_GLOBAL**
+#### **SET_GLOBAL 1stVariable TO 2ndVariable**
 - Set a global variable when a condition is met
+- **1stVariable** --> Name of the global variable
+- **TO** --> MUST ALWAYS BE TO (Constant part of the code)
+- **2ndVariable** --> Can either be a fixed value like a number or a text, or a predefined value received by #GET function
 #### Examples:
 ```
     #IF myMacd.MACD ABOVE 25 THEN SET conditions TO myMacd.MACD
