@@ -103,6 +103,8 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
 - orderName --> the created orderName.
 #### **BREAK**
 - Break code execution (discontinue)
+#### **SKIPTO**
+- Skip the code to a part where you defined, like SKIPTO ShortCalc then you add a line with only ShortCalc text and the code will not execute till that text
 #### Examples:
 ```
     #IF myMacd.MACD ABOVE 25 THEN SET conditions TO myMacd.MACD
@@ -113,6 +115,7 @@ THIS PAGE IS SUBJECT TO CHANGE WHEN A NEW UPDATE TO THE LANGUAGE IS RELEASED, PL
     #IF lastCandleOpen.open BELOW 42000 THEN ORDER MyShortOrder
     #IF lastMACDValue IS_UNDEFINED THEN SET isFirstTime TO YES
     #IF lastMACDValue IS_UNDEFINED THEN BREAK
+    #IF Bruh IS_UNDEFINED THEN SKIPTO Boom
 ```
 
 ## #CALC
